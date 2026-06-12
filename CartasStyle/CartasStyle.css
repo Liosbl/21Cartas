@@ -1,0 +1,52 @@
+body {
+    background: #2c3e50;
+    margin: 0;
+    padding: 10px;
+    text-align: center; 
+    color: white; 
+    font-family: sans-serif; 
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.contenedor {
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 12px; 
+    max-width: 800px; 
+    margin: auto; 
+}
+
+.columna {
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px; 
+    padding: 8px; 
+    border-radius: 10px; 
+
+    transition: transform 0.3s ease, background 0.3s ease;
+
+    cursor: pointer; 
+}
+
+.columna:hover {
+    transform: scale(1.1);
+    background: rgba(52, 73, 94, 0.6);
+}
+
+.carta img {
+    width: 100%;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+}
+
+.resultado {
+    margin-top: 20px;
+}
+
+.resultado img {
+    width: 120px;
+}

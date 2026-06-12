@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Naipes</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="CartasStyle/CartasStyle.css">
+    </head>
+
+<body>
+
+<h2 id="titulo">🃏 Pensá una carta y hacé clic en la columna donde está</h2>
+
+<div class="contenedor" id="contenedor"></div>
+
+<div class="resultado" id="resultado"></div>
+
+<script>
+
+const contenedor = document.getElementById('contenedor');
+
+const resultado = document.getElementById('resultado');
+
+let mazo = [];
+
+let ronda = 0;
+
+let columnas = [[], [], []];
+
+function generarMazo() {
+
+    const cartas = [
+        "CartasIMG/AS.png","CartasIMG/KH.png","CartasIMG/QD.png","CartasIMG/JC.png","CartasIMG/9S.png","CartasIMG/9H.png","CartasIMG/8D.png",
+        "CartasIMG/7C.png","CartasIMG/6S.png","CartasIMG/5H.png","CartasIMG/4D.png","CartasIMG/3C.png","CartasIMG/2S.png","CartasIMG/AH.png",
+        "CartasIMG/KD.png","CartasIMG/QC.png","CartasIMG/JS.png","CartasIMG/9H.png","CartasIMG/9D.png","CartasIMG/8C.png","CartasIMG/7S.png"
+    ];
+
+    mazo = cartas;
+}
+
+function mostrarCartas() {
+
+    contenedor.innerHTML = "";
+
+    columnas = [[], [], []];
+
+    for ( let i = 0; i < mazo.length; i++ ) {
+        columnas[i % 3].push(mazo[i]);
+    }
+
+    for ( let index = 0; index < 3; index++ ) {
+
+        divCol = document.createElement('div');
+        divCol.classList.add('columna');
+
+        for ( carta of columnas[index] ) 
+        {
+
+            const divCarta = document.createElement('div');
+            divCarta.classList.add('carta');
+            const img = document.createElement('img');
+            img.src = carta;
+
+            divCarta.appendChild(img);
+            divCol.appendChild(divCarta);
+
+        }
+
+         divCol.addEventListener('click', function() {
+            seleccionarColumna(index);
+        }); 
+
+        contenedor.appendChild(divCol);
+    }
+
+}
+
+function seleccionarColumna(index) {
+
+    if ( ronda >= 3 ) return;
+
+    recogerCartas(index);
+
+    ronda++;
+
+    cambiarTitulo( ronda );
+
+    if ( ronda === 3 ) {
+        mostrarResultado();
+    } else {
+        mostrarCartas();
+    }
+
+}
+
+function recogerCartas(index) {
+
+    let nuevoMazo = [];
+
+    switch (index) {
+        case 0:
+            for ( let i = 0; i < columnas[1].length; i++ ) {
+                nuevoMazo.push(columnas[1][i]);
+            }
+            for ( let i = 0; i < columnas[0].length; i++ ) {
+                nuevoMazo.push(columnas[0][i]);
+            }
+            for ( let i = 0; i < columnas[2].length; i++ ) {
+                nuevoMazo.push(columnas[1][i]);
+            }
+            break;
+        case 1:
+            for ( let i = 0; i < columnas[0].length; i++ ) {
+                nuevoMazo.push(columnas[0][i]);
+            }
+            for ( let i = 0; i < columnas[1].length; i++ ) {
+                nuevoMazo.push(columnas[1][i]);
+            }
+            for ( let i = 0; i < columnas[2].length; i++ ) {
+                nuevoMazo.push(columnas[2][i]);
+            }
+            break;
+        case 2:
+            for ( let i = 0; i < columnas[0].length; i++ ) {
+                nuevoMazo.push(columnas[0][i]);
+            }
+            for ( let i = 0; i < columnas[2].length; i++ ) {
+                nuevoMazo.push(columnas[2][i]);
+            }
+            for ( let i = 0; i < columnas[1].length; i++ ) {
+                nuevoMazo.push(columnas[1][i]);
+            }
+            break;
+    }
+
+    mazo = nuevoMazo;
+}
+
+function mostrarResultado() {
+
+    contenedor.innerHTML = "";
+
+    const cartaFinal = mazo[10];
+
+    resultado.innerHTML = `
+        <h2>Tu carta es:</h2>
+        <img src="${cartaFinal}">
+    `;
+}
+
+function cambiarTitulo( index )
+{
+
+    const titulo=document.getElementById("titulo");
+    if ( index === 0 )
+    {
+        titulo.textContent  ="🃏 Pensá una carta y hacé clic en la columna donde está";
+    }
+    else if ( index === 1 )
+    {
+        titulo.textContent  ="🃏 Segui seleccionando la columna donde está la carta elejida";
+    } 
+    else if ( index === 2 )
+    {
+        titulo.textContent  ="🃏 Una ultima vez selecciona la columna donde está la carta que elejiste";
+    } else 
+    {
+        titulo.textContent  ="";
+    }
+}
+
+
+generarMazo();
+
+mostrarCartas();
+
+</script>
+
+</body>
+</html>
